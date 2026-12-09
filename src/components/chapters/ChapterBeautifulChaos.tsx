@@ -56,8 +56,8 @@ export const ChapterBeautifulChaos: React.FC = () => {
               <div className="w-64 opacity-75">
                 <PolaroidMemory
                   media={polaroidStill}
-                  title="[Learning Together]"
-                  dateLabel="CH.04"
+                  title="Stronger for every lesson"
+                  caption={CHAOS_CONTENT.handwrittenNote}
                   rotation={3}
                   variant="darkroom"
                 />
@@ -77,15 +77,18 @@ export const ChapterBeautifulChaos: React.FC = () => {
               mode="lines"
               className="mt-4 font-serif text-4xl font-light leading-tight text-[#F5EEE6] sm:text-6xl"
             />
+            <p className="mt-3 font-serif text-xl italic text-[#D9A0AC]">
+              {chapter.subtitle}
+            </p>
             <CinematicText
               as="p"
               text={CHAOS_CONTENT.leadStatement}
               mode="blur-focus"
-              className="mt-5 font-serif text-xl italic leading-relaxed text-[#F5EEE6]/85 sm:text-2xl"
+              className="mt-5 font-serif text-xl italic leading-relaxed text-[#F5EEE6]/88 sm:text-2xl"
             />
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-8 md:mt-20 md:grid-cols-3 md:gap-7">
+          <div className="mt-14 grid grid-cols-1 gap-8 md:mt-18 md:grid-cols-3 md:gap-7">
             {CHAOS_CONTENT.reflections.map((frag, index) => (
               <motion.div
                 key={frag.id}
@@ -104,12 +107,30 @@ export const ChapterBeautifulChaos: React.FC = () => {
                 <span className="text-[10px] font-medium tracking-[0.22em] text-[#D5B47A]/80 uppercase">
                   {frag.label}
                 </span>
-                <p className="mt-4 text-sm leading-relaxed text-[#F5EEE6]/80 sm:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-[#F5EEE6]/82 sm:text-base">
                   {frag.text}
                 </p>
               </motion.div>
             ))}
           </div>
+
+          {/* Short cinematic text reveals */}
+          <div className="mt-16 grid grid-cols-1 gap-4 border-t border-white/10 pt-10 sm:grid-cols-2 lg:mt-20">
+            {CHAOS_CONTENT.cues.map((cue, idx) => (
+              <CinematicText
+                key={idx}
+                as="p"
+                text={cue}
+                mode="words"
+                delay={idx * 0.06}
+                className="font-serif text-xl italic text-[#D9A0AC]/90 sm:text-2xl"
+              />
+            ))}
+          </div>
+
+          <p className="mt-10 font-serif text-lg italic text-[#D5B47A]/90 lg:max-w-lg">
+            “{CHAOS_CONTENT.handwrittenNote}”
+          </p>
         </div>
       </ParallaxScene>
     </StoryChapter>

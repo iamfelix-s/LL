@@ -16,8 +16,8 @@ import { StoryChapter } from '../core/StoryChapter';
 
 /**
  * Chapter 07 — Our Story Continues...
- * Deep midnight finale with champagne-gold starlight, photograph collage,
- * editable closing message & personal letter, and a subtle glowing star finale.
+ * Deep midnight finale with champagne-gold starlight, final reflections,
+ * photograph collage, personal closing letter, and a glowing star ending.
  */
 export const ChapterToBeContinued: React.FC = () => {
   const chapter = CHAPTERS[6];
@@ -42,9 +42,8 @@ export const ChapterToBeContinued: React.FC = () => {
           </div>
         }
       >
-        {/* Final Headline & Editable Closing Message */}
         <div className="mx-auto max-w-4xl px-6 pb-8 pt-10 text-center sm:px-10">
-          <p className="text-[11px] font-medium tracking-[0.3em] text-[#D5B47A] uppercase">
+          <p className="text-[11px] font-medium tracking-[0.28em] text-[#D5B47A] uppercase">
             {CLOSING_LETTER_CONTENT.eyebrow}
           </p>
 
@@ -55,31 +54,32 @@ export const ChapterToBeContinued: React.FC = () => {
             className="mt-4 font-serif text-4xl font-light text-[#F5EEE6] sm:text-6xl md:text-7xl"
           />
 
-          <CinematicText
-            as="p"
-            text={chapter.story || CLOSING_LETTER_CONTENT.defaultClosingQuote}
-            mode="blur-focus"
-            className="mx-auto mt-8 max-w-2xl font-serif text-xl italic leading-relaxed text-[#D9A0AC] sm:text-2xl"
-          />
+          <div className="mx-auto mt-10 max-w-2xl space-y-5 text-left sm:text-center">
+            {CLOSING_LETTER_CONTENT.finalReflections.map((paragraph, idx) => (
+              <CinematicText
+                key={idx}
+                as="p"
+                text={paragraph}
+                mode="blur-focus"
+                delay={idx * 0.06}
+                className="font-serif text-lg leading-relaxed text-[#F5EEE6]/85 sm:text-xl"
+              />
+            ))}
+          </div>
         </div>
 
-        {/* Photograph Collage */}
         <div className="px-6 py-10 sm:px-10">
           <PhotoCollage images={chapter.featuredImages} />
         </div>
 
-        {/* Editable Personal Closing Letter */}
         <LetterReveal
-          eyebrow="PERSONAL NOTE"
-          heading="[A Letter For You]"
-          salutation={CLOSING_LETTER_CONTENT.salutation}
+          eyebrow={CLOSING_LETTER_CONTENT.letterEyebrow}
+          heading={CLOSING_LETTER_CONTENT.letterHeading}
           paragraphs={CLOSING_LETTER_CONTENT.paragraphs}
           signOff={CLOSING_LETTER_CONTENT.signOff}
           signature={CLOSING_LETTER_CONTENT.signature}
-          postscript={CLOSING_LETTER_CONTENT.postscript}
         />
 
-        {/* Subtle Glowing Star Finale & Epilogue */}
         <footer className="mx-auto max-w-4xl border-t border-white/10 px-6 pb-28 pt-16 text-center sm:px-10 sm:pb-24">
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
@@ -110,17 +110,13 @@ export const ChapterToBeContinued: React.FC = () => {
             {STORY_META.authorLine}
           </p>
 
-          <p className="mt-2 text-xs tracking-[0.2em] text-[#F5EEE6]/45 uppercase">
-            {STORY_META.releaseNote}
-          </p>
-
           <button
             type="button"
             onClick={scrollToTop}
             className="mt-10 inline-flex items-center gap-2.5 rounded-full border border-[#D5B47A]/30 bg-[#19151C] px-6 py-3 text-[11px] font-medium tracking-[0.22em] text-[#F5EEE6] uppercase transition-all duration-300 hover:border-[#D9A0AC]/60 hover:bg-[#491F35]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5B47A]"
           >
             <ArrowUp className="h-3.5 w-3.5 text-[#D5B47A]" aria-hidden="true" />
-            <span>Watch From Chapter I</span>
+            <span>Begin From Chapter I</span>
           </button>
         </footer>
       </ParallaxScene>

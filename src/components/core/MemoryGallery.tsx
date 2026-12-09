@@ -13,6 +13,7 @@ interface MemoryGalleryProps {
   eyebrow: string;
   heading: string;
   subheading: string;
+  storyParagraphs?: string[];
   memories: MemoryEntry[];
 }
 
@@ -40,6 +41,7 @@ export const MemoryGallery: React.FC<MemoryGalleryProps> = ({
   eyebrow,
   heading,
   subheading,
+  storyParagraphs,
   memories,
 }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -131,9 +133,16 @@ export const MemoryGallery: React.FC<MemoryGalleryProps> = ({
                 mode="lines"
                 className="mt-3 font-serif text-4xl font-light leading-tight text-[#F5EEE6] sm:text-5xl md:text-6xl"
               />
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F5EEE6]/75 sm:text-base">
+              <p className="mt-3 max-w-xl font-serif text-lg italic leading-relaxed text-[#D9A0AC] sm:text-xl">
                 {subheading}
               </p>
+              {storyParagraphs && storyParagraphs.length > 0 && (
+                <div className="mt-4 max-w-2xl space-y-2.5 text-sm leading-relaxed text-[#F5EEE6]/80">
+                  {storyParagraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col items-start gap-2 md:items-end">
@@ -177,7 +186,7 @@ export const MemoryGallery: React.FC<MemoryGalleryProps> = ({
                   className={`shrink-0 snap-center ${sizeClass} ${offsetClass}`}
                 >
                   <div className="mb-2.5 flex items-center justify-between text-[10px] tracking-[0.22em] text-[#D5B47A]/75 uppercase">
-                    <span>Reel 0{index + 1}</span>
+                    <span>Moment 0{index + 1}</span>
                     {memory.location && <span>{memory.location}</span>}
                   </div>
                   <PolaroidMemory

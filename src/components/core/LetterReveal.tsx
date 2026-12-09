@@ -6,11 +6,11 @@ import { CinematicText } from './CinematicText';
 interface LetterRevealProps {
   eyebrow: string;
   heading: string;
-  salutation: string;
+  salutation?: string;
   paragraphs: string[];
   signOff: string;
   signature: string;
-  postscript: string;
+  postscript?: string;
 }
 
 /**
@@ -62,11 +62,13 @@ export const LetterReveal: React.FC<LetterRevealProps> = ({
           className="pointer-events-none absolute -top-24 left-1/2 h-56 w-80 -translate-x-1/2 rounded-full bg-[#D5B47A]/10 blur-3xl"
         />
 
-        <p className="relative z-10 font-serif text-2xl italic text-[#D9A0AC] sm:text-3xl">
-          {salutation}
-        </p>
+        {salutation && (
+          <p className="relative z-10 font-serif text-2xl italic text-[#D9A0AC] sm:text-3xl">
+            {salutation}
+          </p>
+        )}
 
-        <div className="relative z-10 mt-8 space-y-7">
+        <div className={`relative z-10 space-y-7 ${salutation ? 'mt-8' : ''}`}>
           {paragraphs.map((paragraph, index) => (
             <motion.p
               key={index}
@@ -110,9 +112,11 @@ export const LetterReveal: React.FC<LetterRevealProps> = ({
           </div>
         </motion.div>
 
-        <p className="relative z-10 mt-8 text-xs italic leading-relaxed text-[#D9A0AC]/75 sm:text-sm">
-          {postscript}
-        </p>
+        {postscript && (
+          <p className="relative z-10 mt-8 text-xs italic leading-relaxed text-[#D9A0AC]/75 sm:text-sm">
+            {postscript}
+          </p>
+        )}
       </motion.article>
     </div>
   );

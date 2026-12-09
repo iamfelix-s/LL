@@ -120,24 +120,28 @@ export const ChapterFindingWayBack: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {FINDING_BACK_CONTENT.promises.map((promise, idx) => (
+              {FINDING_BACK_CONTENT.cues.map((cue, idx) => (
                 <motion.div
-                  key={promise.id}
+                  key={cue.id}
                   initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.7, delay: idx * 0.08 }}
                   className="rounded-sm border border-[#D5B47A]/25 bg-[#101014]/65 p-4 text-[#F5EEE6]"
                 >
-                  <p className="font-serif text-lg text-[#D5B47A]">
-                    {promise.title}
+                  <p className="font-serif text-lg leading-snug text-[#D5B47A]">
+                    {cue.title}
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#F5EEE6]/75">
-                    {promise.detail}
+                    {cue.detail}
                   </p>
                 </motion.div>
               ))}
             </div>
+
+            <p className="border-l border-[#D5B47A]/40 pl-4 font-serif text-lg italic leading-relaxed text-[#F5EEE6]/90">
+              “{FINDING_BACK_CONTENT.handwrittenNote}”
+            </p>
           </div>
 
           <div
@@ -148,8 +152,8 @@ export const ChapterFindingWayBack: React.FC = () => {
               <TwoPhotoOverlap
                 primary={primaryPhoto}
                 secondary={secondaryPhoto}
-                primaryCaption="[Grace & Warmth Placeholder]"
-                secondaryCaption="[Still Choosing Each Other]"
+                primaryCaption="Right where we belong."
+                secondaryCaption="Closer, warmer, and moving forward."
               />
             )}
           </div>

@@ -1,6 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CHAPTERS, MEMORIES, STORY_META } from '../../data/storyContent';
+import {
+  BEGINNING_CONTENT,
+  CHAPTERS,
+  MEMORIES,
+  STORY_META,
+} from '../../data/storyContent';
 import { useReducedMotionSafe } from '../../hooks/useReducedMotionSafe';
 import { CinematicText } from '../core/CinematicText';
 import { ParallaxScene } from '../core/ParallaxScene';
@@ -9,8 +14,8 @@ import { StoryChapter } from '../core/StoryChapter';
 
 /**
  * Chapter 02 — The Beginning of Us.
- * Warm burgundy aesthetic with golden light, optional relationship start date,
- * progressive story reveals, and floating overlapping Polaroids.
+ * Warm burgundy aesthetic with golden light, progressive personal storytelling,
+ * and floating Polaroids.
  */
 export const ChapterBeginning: React.FC = () => {
   const chapter = CHAPTERS[1];
@@ -39,35 +44,36 @@ export const ChapterBeginning: React.FC = () => {
             {/* Sticky Burgundy Story Anchor */}
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
-                <p className="text-[11px] font-medium tracking-[0.26em] text-[#D5B47A] uppercase">
-                  SCENE II — {STORY_META.relationshipStartDate}
-                </p>
+                {STORY_META.relationshipStartDate && (
+                  <p className="mb-3 text-[11px] font-medium tracking-[0.26em] text-[#D5B47A] uppercase">
+                    {STORY_META.relationshipStartDate}
+                  </p>
+                )}
 
                 <CinematicText
                   as="h2"
                   text={chapter.title}
                   mode="tracking"
-                  className="mt-4 font-serif text-4xl font-light leading-[1.08] text-[#F5EEE6] sm:text-5xl lg:text-6xl"
+                  className="font-serif text-4xl font-light leading-[1.08] text-[#F5EEE6] sm:text-5xl lg:text-6xl"
                 />
 
-                <CinematicText
-                  as="p"
-                  text={chapter.story}
-                  mode="words"
-                  className="mt-6 max-w-md text-base leading-relaxed text-[#F5EEE6]/80 sm:text-lg"
-                />
+                <p className="mt-3 font-serif text-xl italic text-[#D9A0AC]">
+                  {chapter.subtitle}
+                </p>
 
-                <div
-                  aria-hidden="true"
-                  className="mt-10 hidden items-center gap-3 lg:flex"
-                >
-                  <span className="h-2 w-2 rounded-full bg-[#D5B47A]" />
-                  <span className="h-px w-24 bg-gradient-to-r from-[#D5B47A]/40 to-transparent" />
+                <div className="mt-6 max-w-md space-y-4 text-sm leading-relaxed text-[#F5EEE6]/82 sm:text-base">
+                  {BEGINNING_CONTENT.paragraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
                 </div>
+
+                <p className="mt-8 border-l border-[#D5B47A]/40 pl-4 font-serif text-lg italic leading-relaxed text-[#D5B47A]/90">
+                  “{BEGINNING_CONTENT.handwrittenNote}”
+                </p>
               </div>
             </div>
 
-            {/* Floating Polaroid Timeline & Overlapping Compositions */}
+            {/* Floating Polaroid Memories */}
             <div className="relative space-y-20 border-l border-[#D5B47A]/20 pl-6 sm:pl-10 lg:col-span-7 lg:space-y-24">
               {memories.map((memory, idx) => (
                 <motion.div
@@ -87,7 +93,8 @@ export const ChapterBeginning: React.FC = () => {
 
                   <div className="mb-5">
                     <span className="font-mono text-[11px] tracking-[0.22em] text-[#D5B47A]/85 uppercase">
-                      0{idx + 1} · {memory.date}
+                      0{idx + 1}
+                      {memory.date ? ` · ${memory.date}` : ''}
                     </span>
                     <h3 className="mt-2 font-serif text-2xl font-medium text-[#F5EEE6] sm:text-3xl">
                       {memory.title}

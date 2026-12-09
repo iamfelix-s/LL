@@ -21,7 +21,7 @@ const ScrapbookEntry: React.FC<{ item: LittleThingItem }> = ({ item }) => {
         media={item.media}
         title={item.title}
         caption={item.body}
-        dateLabel={`${item.label} · ${item.date}`}
+        dateLabel={item.date ? `${item.label} · ${item.date}` : item.label}
         locationLabel={item.location}
         rotation={item.rotation ?? 0}
         variant="paper"
@@ -67,7 +67,7 @@ const ScrapbookEntry: React.FC<{ item: LittleThingItem }> = ({ item }) => {
           )}
           {item.label}
         </span>
-        <span className="opacity-65">{item.date}</span>
+        {item.date && <span className="opacity-65">{item.date}</span>}
       </div>
 
       <h3 className="mt-4 font-serif text-2xl font-medium leading-snug text-[#101014]">
@@ -95,7 +95,7 @@ const ScrapbookEntry: React.FC<{ item: LittleThingItem }> = ({ item }) => {
 /**
  * Chapter 06 — Everything That Makes Us Us.
  * Dynamic warm-ivory scrapbook composition with varied item proportions,
- * inside jokes, funny memories, optional dates & locations, and staggered depth.
+ * shared everyday memories, our church date, and staggered depth.
  */
 export const ChapterLittleThings: React.FC = () => {
   const chapter = CHAPTERS[5];
@@ -121,12 +121,14 @@ export const ChapterLittleThings: React.FC = () => {
             mode="lines"
             className="mt-4 font-serif text-4xl font-light leading-tight text-[#101014] sm:text-6xl"
           />
-          <CinematicText
-            as="p"
-            text={LITTLE_THINGS_CONTENT.intro}
-            mode="blur-focus"
-            className="mt-5 text-base leading-relaxed text-[#101014]/75 sm:text-lg"
-          />
+          <p className="mt-3 font-serif text-xl italic text-[#491F35]/85">
+            {chapter.subtitle}
+          </p>
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-[#101014]/78 sm:text-lg">
+            {LITTLE_THINGS_CONTENT.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12 lg:gap-14">
@@ -150,6 +152,10 @@ export const ChapterLittleThings: React.FC = () => {
             </ParallaxScene>
           </div>
         </div>
+
+        <p className="mt-16 border-l border-[#491F35]/30 pl-4 font-serif text-xl italic leading-relaxed text-[#491F35]">
+          “{LITTLE_THINGS_CONTENT.handwrittenNote}”
+        </p>
       </div>
     </StoryChapter>
   );

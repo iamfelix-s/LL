@@ -290,7 +290,7 @@ export const MusicController: React.FC<MusicControllerProps> = ({
               {MUSIC_CONFIG.coverImage ? (
                 <img
                   src={MUSIC_CONFIG.coverImage}
-                  alt="Soundtrack cover"
+                  alt="Our Little Soundtrack cover"
                   className="h-11 w-11 shrink-0 rounded-md object-cover ring-1 ring-[#D5B47A]/30"
                 />
               ) : (
