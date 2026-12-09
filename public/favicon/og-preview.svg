@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#491F35" stop-opacity="0.85" />
+      <stop offset="65%" stop-color="#191118" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#101014" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGlow)" />
+  <rect x="44" y="44" width="1112" height="542" rx="4" stroke="#D5B47A" stroke-opacity="0.28" stroke-width="1.5" />
+  <circle cx="600" cy="240" r="110" stroke="#D9A0AC" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" />
+  <path d="M600 180L606 234L660 240L606 246L600 300L594 246L540 240L594 234L600 180Z" fill="#D5B47A" fill-opacity="0.85" />
+  <text x="600" y="365" text-anchor="middle" fill="#F5EEE6" font-family="Georgia, serif" font-size="64" font-weight="300" letter-spacing="2">Our Little Universe</text>
+  <text x="600" y="418" text-anchor="middle" fill="#D9A0AC" font-family="Georgia, serif" font-style="italic" font-size="28">A thousand memories. One story.</text>
+  <text x="600" y="510" text-anchor="middle" fill="#D5B47A" fill-opacity="0.7" font-family="sans-serif" font-size="14" letter-spacing="6">REPLACE THIS FILE WITH YOUR SOCIAL PREVIEW IMAGE IF DESIRED</text>
+</svg>
+

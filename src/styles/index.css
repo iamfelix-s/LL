@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-midnight: #101014;
+  --color-burgundy: #491F35;
+  --color-dusty-rose: #D9A0AC;
+  --color-ivory: #F5EEE6;
+  --color-champagne: #D5B47A;
+}
+
+@layer base {
+  html {
+    background-color: #101014;
+    color: #F5EEE6;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-story {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(213, 180, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 160, 172, 0.5);
+}
+
+/* Soft filmic vignette & paper textures */
+.vignette-dark {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(10, 10, 14, 0.65) 100%
+  );
+}
+
+.vignette-warm {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(73, 31, 53, 0.08) 100%
+  );
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5%, 1%); }
+  40% { transform: translate(1%, -1.5%); }
+  60% { transform: translate(-1%, -1%); }
+  80% { transform: translate(1.5%, 0.5%); }
+}
+
+.film-grain-animate {
+  animation: grainShift 7s steps(6) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .film-grain-animate {
+    animation: none !important;
+  }
+}
+
